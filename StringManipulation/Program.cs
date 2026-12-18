@@ -21,7 +21,7 @@
                 switch ((MenuOption)option)
                 {
                     case MenuOption.CalculateTicketPrice:
-                        
+                        CalculateTicketPrice();
                         break;
                     case MenuOption.CalculateGroupTicketPrice:
                         
@@ -53,6 +53,47 @@
                 }
 
                 Console.WriteLine("0. Exit");
+            }
+
+            void CalculateTicketPrice()
+            {
+                Console.Write("Enter age: ");
+                int age;
+                bool success = int.TryParse(Console.ReadLine(), out age);
+                if (success && age >= 0)
+                {
+                    if (age < 20)
+                    {
+                        Console.WriteLine("Category: Youth, Price: 80");
+                    }
+                    else if (age >= 20 && age < 65)
+                    {
+                        Console.WriteLine("Category: Standard, Price: 120");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Category: Pensioner, Price: 90");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Invalid age!");
+                }
+            }
+
+            void CalculateGroupTicketPrice()
+            {
+
+            }
+
+            void RepeatTextTenTimes()
+            {
+
+            }
+
+            void ExtractThirdWord()
+            {
+
             }
         }
     }
