@@ -150,20 +150,30 @@
 
             int GetTicketPrice(int age)
             {
-                if (age < 20)
+                if (age < 5)
+                {
+                    Console.WriteLine("Category: Child, Price: 0");
+                    return 0;
+                }
+                else if (age < 20)
                 {
                     Console.WriteLine("Category: Youth, Price: 80");
                     return 80;
                 }
-                else if (age >= 20 && age < 65)
+                else if (age < 65)
                 {
                     Console.WriteLine("Category: Standard, Price: 120");
                     return 120;
                 }
-                else
+                else if (age <= 100)
                 {
                     Console.WriteLine("Category: Pensioner, Price: 90");
                     return 90;
+                }
+                else
+                {
+                    Console.WriteLine("Category: Pensioner, Price: 0");
+                    return 0;
                 }
             }
         }
