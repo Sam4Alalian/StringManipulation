@@ -15,23 +15,24 @@
                 bool success = int.TryParse(optionStr, out option);
                 if (!success)
                 {
-
+                    Console.WriteLine("Invalid option");
+                    continue;
                 }
-                switch (option)
+                switch ((MenuOption)option)
                 {
-                    case 1:
+                    case MenuOption.CalculateTicketPrice:
                         
                         break;
-                    case 2:
+                    case MenuOption.CalculateGroupTicketPrice:
                         
                         break;
-                    case 3:
+                    case MenuOption.RepeatText:
 
                         break;
-                    case 4:
+                    case MenuOption.ExtractThirdWord:
 
                         break;
-                    case 0:
+                    case MenuOption.Exit:
                         isRunning = false;
                         Console.WriteLine("Goodbye");
                         break;
@@ -45,11 +46,13 @@
             {
                 Console.WriteLine("Choose an option:");
 
-                string[] menuOptions = { "Calculate ticket price", "Calculate group ticket price", "Repeat this text 10 times", "Extract the third word", "Exit" };
+                string[] menuOptions = { "Calculate ticket price", "Calculate group ticket price", "Repeat this text 10 times", "Extract the third word" };
                 for (int i = 0; i < menuOptions.Length; i++)
                 {
                     Console.WriteLine($"{i + 1}. {menuOptions[i]}");
                 }
+
+                Console.WriteLine("0. Exit");
             }
         }
     }
