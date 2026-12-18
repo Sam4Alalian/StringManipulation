@@ -24,7 +24,7 @@
                         CalculateTicketPrice();
                         break;
                     case MenuOption.CalculateGroupTicketPrice:
-                        
+                        CalculateGroupTicketPrice();
                         break;
                     case MenuOption.RepeatText:
 
@@ -55,35 +55,51 @@
                 Console.WriteLine("0. Exit");
             }
 
-            void CalculateTicketPrice()
+            int CalculateTicketPrice()
             {
-                Console.Write("Enter age: ");
-                int age;
-                bool success = int.TryParse(Console.ReadLine(), out age);
-                if (success && age >= 0)
+                bool completed = false;
+                int price = 0;
+
+                while (!completed)
                 {
-                    if (age < 20)
+                    Console.Write("Enter age: ");
+                    int age;
+                    bool success = int.TryParse(Console.ReadLine(), out age);
+                
+                    if (success && age >= 0)
                     {
-                        Console.WriteLine("Category: Youth, Price: 80");
-                    }
-                    else if (age >= 20 && age < 65)
-                    {
-                        Console.WriteLine("Category: Standard, Price: 120");
+                        price = GetTicketPrice(age);
+                        completed = true;
                     }
                     else
                     {
-                        Console.WriteLine("Category: Pensioner, Price: 90");
+                        Console.WriteLine("Invalid age!");
                     }
                 }
-                else
-                {
-                    Console.WriteLine("Invalid age!");
-                }
+                return price;
             }
 
             void CalculateGroupTicketPrice()
             {
+                Console.Write("Enter the amount of people: ");
+                int amount;
+                bool success = int.TryParse(Console.ReadLine(), out amount);
+                if (success && amount > 0)
+                {
+                    int totalPrice = 0;
 
+                    for (int i = 0; i < amount; i++)
+                    {
+                        
+                        totalPrice += CalculateTicketPrice();
+                    }
+
+                    Console.WriteLine($"Amount of people: {amount}, Price: {totalPrice}");
+                }
+                else
+                {
+                    Console.WriteLine("Invalid amount of people!");
+                }
             }
 
             void RepeatTextTenTimes()
@@ -94,6 +110,25 @@
             void ExtractThirdWord()
             {
 
+            }
+
+            int GetTicketPrice(int age)
+            {
+                if (age < 20)
+                {
+                    Console.WriteLine("Category: Youth, Price: 80");
+                    return 80;
+                }
+                else if (age >= 20 && age < 65)
+                {
+                    Console.WriteLine("Category: Standard, Price: 120");
+                    return 120;
+                }
+                else
+                {
+                    Console.WriteLine("Category: Pensioner, Price: 90");
+                    return 90;
+                }
             }
         }
     }
