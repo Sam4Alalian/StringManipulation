@@ -30,7 +30,7 @@
                         RepeatTextTenTimes();
                         break;
                     case MenuOption.ExtractThirdWord:
-
+                        ExtractThirdWord();
                         break;
                     case MenuOption.Exit:
                         isRunning = false;
@@ -128,7 +128,24 @@
 
             void ExtractThirdWord()
             {
-
+                Console.Write("Enter a sentence, at least 3 words: ");
+                string? text = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    if (words.Length > 2)
+                    {
+                        Console.WriteLine($"Third word: {words[2]}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Please enter at least 3 words!");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Invalid text!");
+                }
             }
 
             int GetTicketPrice(int age)
