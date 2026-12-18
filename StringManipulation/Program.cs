@@ -8,6 +8,7 @@
             string? optionStr;
             bool isRunning = true;
 
+            // My main menu uses a switch statement to check which option was chosen, I decided to use enums for cleaner and easier to maintain options
             while (isRunning)
             {
                 ShowMenu();
@@ -42,6 +43,7 @@
                 }
             }
 
+            // This method simply prints out the menu options
             void ShowMenu()
             {
                 Console.WriteLine("Choose an option:");
@@ -55,6 +57,7 @@
                 Console.WriteLine("0. Exit");
             }
 
+            // This method calculates single ticket prices
             int CalculateTicketPrice()
             {
                 bool completed = false;
@@ -79,6 +82,7 @@
                 return price;
             }
 
+            // This method calculates a group of tickets using CalculateTicketPrice and loops through each person
             void CalculateGroupTicketPrice()
             {
                 Console.Write("Enter the amount of people: ");
@@ -102,6 +106,7 @@
                 }
             }
 
+            //this method simply prints out a text 10 times next to each other
             void RepeatTextTenTimes()
             {
                 Console.Write("Enter text: ");
@@ -126,12 +131,14 @@
                 }
             }
 
+            // This method validates and extracts the third word of any sentance
             void ExtractThirdWord()
             {
                 Console.Write("Enter a sentence, at least 3 words: ");
                 string? text = Console.ReadLine();
                 if (!string.IsNullOrWhiteSpace(text))
                 {
+                    // This one removes empty entries in case someone accidentally presses space a few time between words
                     var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
                     if (words.Length > 2)
                     {
@@ -148,6 +155,7 @@
                 }
             }
 
+            // This is a reusable method to get the ticket prices using age
             int GetTicketPrice(int age)
             {
                 if (age < 5)
