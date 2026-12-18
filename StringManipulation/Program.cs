@@ -27,7 +27,7 @@
                         CalculateGroupTicketPrice();
                         break;
                     case MenuOption.RepeatText:
-
+                        RepeatTextTenTimes();
                         break;
                     case MenuOption.ExtractThirdWord:
 
@@ -65,7 +65,7 @@
                     Console.Write("Enter age: ");
                     int age;
                     bool success = int.TryParse(Console.ReadLine(), out age);
-                
+
                     if (success && age >= 0)
                     {
                         price = GetTicketPrice(age);
@@ -90,7 +90,7 @@
 
                     for (int i = 0; i < amount; i++)
                     {
-                        
+
                         totalPrice += CalculateTicketPrice();
                     }
 
@@ -104,7 +104,26 @@
 
             void RepeatTextTenTimes()
             {
-
+                Console.Write("Enter text: ");
+                string? text = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    for (int i = 0; i < 10; i++)
+                    {
+                        if (i == 9)
+                        {
+                            Console.WriteLine($"{i + 1}. Your text: {text}");
+                        }
+                        else
+                        {
+                            Console.Write($"{i + 1}. Your text: {text}, ");
+                        }
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Invalid text!");
+                }
             }
 
             void ExtractThirdWord()
